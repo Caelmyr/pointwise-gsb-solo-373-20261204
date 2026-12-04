@@ -1,0 +1,20 @@
+name: maskdose-373
+services:
+  maskdose:
+    build: .
+    image: maskdose:373
+    ports: ["127.0.0.1:${MASKDOSE_HOST_PORT:-20773}:8080"]
+    volumes: ["original-library:/var/lib/maskdose"]
+    environment:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    mem_limit: 1g
+    cpus: 1.5
+volumes:
+  original-library:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${MASKDOSE_SUBNET:-10.97.37.48/28}
