@@ -1,0 +1,13 @@
+HTTP/1.0 200 OK
+Server: Werkzeug/3.1.9 Python/3.11.2
+Date: Fri, 04 Dec 2026 11:38:42 GMT
+Content-Disposition: attachment; filename=MD-01___adopted_endpoint-corrected_binary_mask__bridge_r____gap_widen__gsb-373_.png
+Content-Type: image/png
+Content-Length: 175
+Cache-Control: no-cache
+Date: Fri, 04 Dec 2026 11:38:42 GMT
+Accept-Ranges: bytes
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Connection: close
+

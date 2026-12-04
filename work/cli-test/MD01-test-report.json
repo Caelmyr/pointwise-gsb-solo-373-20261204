@@ -1,0 +1,3156 @@
+{
+  "format": "maskdose-adoption-v1",
+  "target_sha256": "canonical-MD-01-array",
+  "args": {
+    "target": null,
+    "teaching_md01": true,
+    "endpoints_text": "",
+    "edit": [
+      {
+        "left": 42,
+        "top": 26,
+        "right": 76,
+        "bottom": 33,
+        "transmission": 1.0
+      },
+      {
+        "left": 51,
+        "top": 56,
+        "right": 58,
+        "bottom": 84,
+        "transmission": 0.0
+      }
+    ],
+    "policy": "balanced",
+    "outdir": "work/cli-test",
+    "name": "MD01-test",
+    "pitch": 20.0,
+    "sigma": 2.5,
+    "dose": 1.0,
+    "focus": 0.0,
+    "focus_scale": 150.0,
+    "threshold": 0.5,
+    "diffusion": 0.0,
+    "row": 68,
+    "required_cd": 700.0,
+    "cd_tol": 60.0,
+    "dose_low": 0.6,
+    "dose_high": 1.5,
+    "focus_max": 150.0,
+    "skip_family_search": false
+  },
+  "pairs": [
+    {
+      "relation": "connect",
+      "a": [
+        24,
+        28
+      ],
+      "b": [
+        92,
+        28
+      ]
+    },
+    {
+      "relation": "isolate",
+      "a": [
+        30,
+        68
+      ],
+      "b": [
+        74,
+        68
+      ]
+    }
+  ],
+  "recipe": {
+    "pitch_nm": 20.0,
+    "sigma_px": 2.5,
+    "focus_nm": 0.0,
+    "focus_scale_nm": 150.0,
+    "dose": 1.0,
+    "threshold": 0.5,
+    "diffusion_px": 0.0,
+    "tone": "clear"
+  },
+  "scan_settings": {
+    "row": 68,
+    "required_cd_nm": 700.0,
+    "cd_tolerance_nm": 60.0,
+    "dose_low": 0.6,
+    "dose_high": 1.5,
+    "focus_max_nm": 150.0
+  },
+  "adopted_mask_png": "work/cli-test/MD01-test.png",
+  "nominal": {
+    "endpoint_all_met": true,
+    "endpoint_checks": [
+      {
+        "pair_index": 0,
+        "relation": "connect",
+        "a_xy": [
+          24,
+          28
+        ],
+        "b_xy": [
+          92,
+          28
+        ],
+        "a_open": true,
+        "b_open": true,
+        "a_label": 1,
+        "b_label": 1,
+        "same_component": true,
+        "connected": true,
+        "requirement_met": true
+      },
+      {
+        "pair_index": 1,
+        "relation": "isolate",
+        "a_xy": [
+          30,
+          68
+        ],
+        "b_xy": [
+          74,
+          68
+        ],
+        "a_open": true,
+        "b_open": true,
+        "a_label": 2,
+        "b_label": 3,
+        "same_component": false,
+        "connected": false,
+        "requirement_met": true
+      }
+    ],
+    "contour": {
+      "xor_pixels": 348,
+      "intersection_over_union": 0.9144121987211018,
+      "actual_edge_to_target_max_nm": 60.0,
+      "target_edge_to_actual_max_nm": 63.24555320336759,
+      "actual_edge_mean_nm": 11.522633744855968,
+      "missing_target_pixels": 192,
+      "extra_pixels": 156
+    }
+  },
+  "scan_summary": {
+    "tested": 133,
+    "cd_accepted": 125,
+    "endpoint_cells_passed": 121,
+    "usable_samples": 121,
+    "core9_usable": 9,
+    "core9_all_usable": true,
+    "near35_usable": 35,
+    "near35_all_usable": true,
+    "focus_values_nm": [
+      -150.0,
+      -100.0,
+      -50.0,
+      0.0,
+      50.0,
+      100.0,
+      150.0
+    ],
+    "dose_values": [
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0,
+      1.05,
+      1.1,
+      1.15,
+      1.2000000000000002,
+      1.25,
+      1.3,
+      1.35,
+      1.4,
+      1.4500000000000002,
+      1.5
+    ]
+  },
+  "family_ranking": [
+    {
+      "name": "combo-bridge-r4-gap-e1",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 4,
+        "isolate1_carve": 1
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 416,
+        "intersection_over_union": 0.89937106918239,
+        "actual_edge_to_target_max_nm": 80.0,
+        "target_edge_to_actual_max_nm": 100.0,
+        "actual_edge_mean_nm": 13.941908713692946,
+        "missing_target_pixels": 192,
+        "extra_pixels": 224
+      },
+      "edited_pixels_vs_target": 316,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 125,
+        "endpoint_cells_passed": 131,
+        "usable_samples": 125,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r4-gap-e2",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 4,
+        "isolate1_carve": 2
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 472,
+        "intersection_over_union": 0.8858248669569424,
+        "actual_edge_to_target_max_nm": 80.0,
+        "target_edge_to_actual_max_nm": 100.0,
+        "actual_edge_mean_nm": 15.899581589958158,
+        "missing_target_pixels": 248,
+        "extra_pixels": 224
+      },
+      "edited_pixels_vs_target": 372,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 125,
+        "endpoint_cells_passed": 131,
+        "usable_samples": 125,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r5-gap-e1",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 5,
+        "isolate1_carve": 1
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 480,
+        "intersection_over_union": 0.8857142857142857,
+        "actual_edge_to_target_max_nm": 100.0,
+        "target_edge_to_actual_max_nm": 116.61903789690601,
+        "actual_edge_mean_nm": 16.15062761506276,
+        "missing_target_pixels": 190,
+        "extra_pixels": 290
+      },
+      "edited_pixels_vs_target": 384,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 125,
+        "endpoint_cells_passed": 133,
+        "usable_samples": 125,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r5-gap-e2",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 5,
+        "isolate1_carve": 2
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 536,
+        "intersection_over_union": 0.8723809523809524,
+        "actual_edge_to_target_max_nm": 100.0,
+        "target_edge_to_actual_max_nm": 116.61903789690601,
+        "actual_edge_mean_nm": 18.143459915611814,
+        "missing_target_pixels": 246,
+        "extra_pixels": 290
+      },
+      "edited_pixels_vs_target": 440,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 125,
+        "endpoint_cells_passed": 133,
+        "usable_samples": 125,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r6-gap-e1",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 6,
+        "isolate1_carve": 1
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 548,
+        "intersection_over_union": 0.8716026241799437,
+        "actual_edge_to_target_max_nm": 120.0,
+        "target_edge_to_actual_max_nm": 134.1640786499874,
+        "actual_edge_mean_nm": 18.481012658227847,
+        "missing_target_pixels": 190,
+        "extra_pixels": 358
+      },
+      "edited_pixels_vs_target": 452,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 125,
+        "endpoint_cells_passed": 133,
+        "usable_samples": 125,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r6-gap-e2",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 6,
+        "isolate1_carve": 2
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 604,
+        "intersection_over_union": 0.8584817244611059,
+        "actual_edge_to_target_max_nm": 120.0,
+        "target_edge_to_actual_max_nm": 134.1640786499874,
+        "actual_edge_mean_nm": 20.51063829787234,
+        "missing_target_pixels": 246,
+        "extra_pixels": 358
+      },
+      "edited_pixels_vs_target": 508,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 125,
+        "endpoint_cells_passed": 133,
+        "usable_samples": 125,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r3-gap-e1",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 3,
+        "isolate1_carve": 1
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 348,
+        "intersection_over_union": 0.9144121987211018,
+        "actual_edge_to_target_max_nm": 60.0,
+        "target_edge_to_actual_max_nm": 82.46211251235322,
+        "actual_edge_mean_nm": 11.440329218106996,
+        "missing_target_pixels": 192,
+        "extra_pixels": 156
+      },
+      "edited_pixels_vs_target": 248,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 125,
+        "endpoint_cells_passed": 121,
+        "usable_samples": 121,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "explicit-adopted-rect-edits",
+      "kind": "explicit-edits",
+      "knobs": {
+        "edits": [
+          {
+            "left": 42,
+            "top": 26,
+            "right": 76,
+            "bottom": 33,
+            "transmission": 1.0
+          },
+          {
+            "left": 51,
+            "top": 56,
+            "right": 58,
+            "bottom": 84,
+            "transmission": 0.0
+          }
+        ]
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 348,
+        "intersection_over_union": 0.9144121987211018,
+        "actual_edge_to_target_max_nm": 60.0,
+        "target_edge_to_actual_max_nm": 63.24555320336759,
+        "actual_edge_mean_nm": 11.522633744855968,
+        "missing_target_pixels": 192,
+        "extra_pixels": 156
+      },
+      "edited_pixels_vs_target": 248,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 125,
+        "endpoint_cells_passed": 121,
+        "usable_samples": 121,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r3-gap-e2",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 3,
+        "isolate1_carve": 2
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 404,
+        "intersection_over_union": 0.9006394490900148,
+        "actual_edge_to_target_max_nm": 60.0,
+        "target_edge_to_actual_max_nm": 82.46211251235322,
+        "actual_edge_mean_nm": 13.360995850622407,
+        "missing_target_pixels": 248,
+        "extra_pixels": 156
+      },
+      "edited_pixels_vs_target": 304,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 125,
+        "endpoint_cells_passed": 121,
+        "usable_samples": 121,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r3-gap-e3",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 3,
+        "isolate1_carve": 3
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 460,
+        "intersection_over_union": 0.8868666994589277,
+        "actual_edge_to_target_max_nm": 80.0,
+        "target_edge_to_actual_max_nm": 100.0,
+        "actual_edge_mean_nm": 15.146443514644352,
+        "missing_target_pixels": 304,
+        "extra_pixels": 156
+      },
+      "edited_pixels_vs_target": 360,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 113,
+        "endpoint_cells_passed": 121,
+        "usable_samples": 113,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r4-gap-e3",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 4,
+        "isolate1_carve": 3
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 528,
+        "intersection_over_union": 0.872278664731495,
+        "actual_edge_to_target_max_nm": 80.0,
+        "target_edge_to_actual_max_nm": 100.0,
+        "actual_edge_mean_nm": 17.72151898734177,
+        "missing_target_pixels": 304,
+        "extra_pixels": 224
+      },
+      "edited_pixels_vs_target": 428,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 113,
+        "endpoint_cells_passed": 131,
+        "usable_samples": 113,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r5-gap-e3",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 5,
+        "isolate1_carve": 3
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 592,
+        "intersection_over_union": 0.8590476190476191,
+        "actual_edge_to_target_max_nm": 100.0,
+        "target_edge_to_actual_max_nm": 116.61903789690601,
+        "actual_edge_mean_nm": 20.0,
+        "missing_target_pixels": 302,
+        "extra_pixels": 290
+      },
+      "edited_pixels_vs_target": 496,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 113,
+        "endpoint_cells_passed": 133,
+        "usable_samples": 113,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r6-gap-e3",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 6,
+        "isolate1_carve": 3
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 660,
+        "intersection_over_union": 0.845360824742268,
+        "actual_edge_to_target_max_nm": 120.0,
+        "target_edge_to_actual_max_nm": 134.1640786499874,
+        "actual_edge_mean_nm": 22.40343347639485,
+        "missing_target_pixels": 302,
+        "extra_pixels": 358
+      },
+      "edited_pixels_vs_target": 564,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 113,
+        "endpoint_cells_passed": 133,
+        "usable_samples": 113,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "connect0-bridge-r5",
+      "kind": "bridge-thicken",
+      "knobs": {
+        "connect0_radius": 5,
+        "isolate1_carve": 0
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 420,
+        "intersection_over_union": 0.9,
+        "actual_edge_to_target_max_nm": 100.0,
+        "target_edge_to_actual_max_nm": 116.61903789690601,
+        "actual_edge_mean_nm": 14.024896265560166,
+        "missing_target_pixels": 130,
+        "extra_pixels": 290
+      },
+      "edited_pixels_vs_target": 328,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 99,
+        "endpoint_cells_passed": 99,
+        "usable_samples": 99,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "connect0-bridge-r6",
+      "kind": "bridge-thicken",
+      "knobs": {
+        "connect0_radius": 6,
+        "isolate1_carve": 0
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 488,
+        "intersection_over_union": 0.8856607310215557,
+        "actual_edge_to_target_max_nm": 120.0,
+        "target_edge_to_actual_max_nm": 134.1640786499874,
+        "actual_edge_mean_nm": 16.317991631799163,
+        "missing_target_pixels": 130,
+        "extra_pixels": 358
+      },
+      "edited_pixels_vs_target": 396,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 99,
+        "endpoint_cells_passed": 99,
+        "usable_samples": 99,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "connect0-bridge-r4",
+      "kind": "bridge-thicken",
+      "knobs": {
+        "connect0_radius": 4,
+        "isolate1_carve": 0
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 356,
+        "intersection_over_union": 0.9138848572810837,
+        "actual_edge_to_target_max_nm": 80.0,
+        "target_edge_to_actual_max_nm": 100.0,
+        "actual_edge_mean_nm": 11.851851851851851,
+        "missing_target_pixels": 132,
+        "extra_pixels": 224
+      },
+      "edited_pixels_vs_target": 260,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 99,
+        "endpoint_cells_passed": 97,
+        "usable_samples": 97,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r2-gap-e1",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 2,
+        "isolate1_carve": 1
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 276,
+        "intersection_over_union": 0.9308963445167752,
+        "actual_edge_to_target_max_nm": 40.0,
+        "target_edge_to_actual_max_nm": 63.24555320336759,
+        "actual_edge_mean_nm": 8.73469387755102,
+        "missing_target_pixels": 192,
+        "extra_pixels": 84
+      },
+      "edited_pixels_vs_target": 180,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 125,
+        "endpoint_cells_passed": 96,
+        "usable_samples": 96,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r2-gap-e2",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 2,
+        "isolate1_carve": 2
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 332,
+        "intersection_over_union": 0.9168753129694541,
+        "actual_edge_to_target_max_nm": 60.0,
+        "target_edge_to_actual_max_nm": 82.46211251235322,
+        "actual_edge_mean_nm": 10.617283950617283,
+        "missing_target_pixels": 248,
+        "extra_pixels": 84
+      },
+      "edited_pixels_vs_target": 236,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 125,
+        "endpoint_cells_passed": 96,
+        "usable_samples": 96,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r2-gap-e3",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 2,
+        "isolate1_carve": 3
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 388,
+        "intersection_over_union": 0.9028542814221332,
+        "actual_edge_to_target_max_nm": 80.0,
+        "target_edge_to_actual_max_nm": 100.0,
+        "actual_edge_mean_nm": 12.365145228215768,
+        "missing_target_pixels": 304,
+        "extra_pixels": 84
+      },
+      "edited_pixels_vs_target": 292,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 113,
+        "endpoint_cells_passed": 96,
+        "usable_samples": 96,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "connect0-bridge-r3",
+      "kind": "bridge-thicken",
+      "knobs": {
+        "connect0_radius": 3,
+        "isolate1_carve": 0
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 288,
+        "intersection_over_union": 0.9291687161829808,
+        "actual_edge_to_target_max_nm": 60.0,
+        "target_edge_to_actual_max_nm": 82.46211251235322,
+        "actual_edge_mean_nm": 9.387755102040817,
+        "missing_target_pixels": 132,
+        "extra_pixels": 156
+      },
+      "edited_pixels_vs_target": 192,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 99,
+        "endpoint_cells_passed": 87,
+        "usable_samples": 87,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "connect0-bridge-r2",
+      "kind": "bridge-thicken",
+      "knobs": {
+        "connect0_radius": 2,
+        "isolate1_carve": 0
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 216,
+        "intersection_over_union": 0.9459188783174762,
+        "actual_edge_to_target_max_nm": 40.0,
+        "target_edge_to_actual_max_nm": 56.568542494923804,
+        "actual_edge_mean_nm": 6.720647773279352,
+        "missing_target_pixels": 132,
+        "extra_pixels": 84
+      },
+      "edited_pixels_vs_target": 124,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 99,
+        "endpoint_cells_passed": 62,
+        "usable_samples": 62,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 35,
+        "near35_all_usable": true,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r1-gap-e1",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 1,
+        "isolate1_carve": 1
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 242,
+        "intersection_over_union": 0.9388888888888889,
+        "actual_edge_to_target_max_nm": 40.0,
+        "target_edge_to_actual_max_nm": 63.24555320336759,
+        "actual_edge_mean_nm": 7.479674796747967,
+        "missing_target_pixels": 192,
+        "extra_pixels": 50
+      },
+      "edited_pixels_vs_target": 146,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 125,
+        "endpoint_cells_passed": 71,
+        "usable_samples": 71,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 22,
+        "near35_all_usable": false,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r1-gap-e2",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 1,
+        "isolate1_carve": 2
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 298,
+        "intersection_over_union": 0.9247474747474748,
+        "actual_edge_to_target_max_nm": 60.0,
+        "target_edge_to_actual_max_nm": 82.46211251235322,
+        "actual_edge_mean_nm": 9.344262295081966,
+        "missing_target_pixels": 248,
+        "extra_pixels": 50
+      },
+      "edited_pixels_vs_target": 202,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 125,
+        "endpoint_cells_passed": 71,
+        "usable_samples": 71,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 22,
+        "near35_all_usable": false,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "combo-bridge-r1-gap-e3",
+      "kind": "combined",
+      "knobs": {
+        "connect0_radius": 1,
+        "isolate1_carve": 3
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 354,
+        "intersection_over_union": 0.9106060606060606,
+        "actual_edge_to_target_max_nm": 80.0,
+        "target_edge_to_actual_max_nm": 100.0,
+        "actual_edge_mean_nm": 11.074380165289256,
+        "missing_target_pixels": 304,
+        "extra_pixels": 50
+      },
+      "edited_pixels_vs_target": 258,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 113,
+        "endpoint_cells_passed": 71,
+        "usable_samples": 71,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 22,
+        "near35_all_usable": false,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "connect0-bridge-r1",
+      "kind": "bridge-thicken",
+      "knobs": {
+        "connect0_radius": 1,
+        "isolate1_carve": 0
+      },
+      "nominal_endpoint_all_met": true,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 1,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": true
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 2,
+          "b_label": 3,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 182,
+        "intersection_over_union": 0.954040404040404,
+        "actual_edge_to_target_max_nm": 40.0,
+        "target_edge_to_actual_max_nm": 44.721359549995796,
+        "actual_edge_mean_nm": 5.483870967741935,
+        "missing_target_pixels": 132,
+        "extra_pixels": 50
+      },
+      "edited_pixels_vs_target": 90,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 99,
+        "endpoint_cells_passed": 43,
+        "usable_samples": 43,
+        "core9_usable": 9,
+        "core9_all_usable": true,
+        "near35_usable": 22,
+        "near35_all_usable": false,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "isolate1-gap-carve1",
+      "kind": "gap-widen",
+      "knobs": {
+        "isolate1_carve": 1
+      },
+      "nominal_endpoint_all_met": false,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 2,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": false
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 3,
+          "b_label": 4,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 292,
+        "intersection_over_union": 0.9256240448293428,
+        "actual_edge_to_target_max_nm": 40.0,
+        "target_edge_to_actual_max_nm": 280.0,
+        "actual_edge_mean_nm": 7.0,
+        "missing_target_pixels": 276,
+        "extra_pixels": 16
+      },
+      "edited_pixels_vs_target": 112,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 125,
+        "endpoint_cells_passed": 30,
+        "usable_samples": 30,
+        "core9_usable": 0,
+        "core9_all_usable": false,
+        "near35_usable": 1,
+        "near35_all_usable": false,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "isolate1-gap-carve2",
+      "kind": "gap-widen",
+      "knobs": {
+        "isolate1_carve": 2
+      },
+      "nominal_endpoint_all_met": false,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 2,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": false
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 3,
+          "b_label": 4,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 348,
+        "intersection_over_union": 0.9113601630157921,
+        "actual_edge_to_target_max_nm": 60.0,
+        "target_edge_to_actual_max_nm": 280.0,
+        "actual_edge_mean_nm": 9.082568807339449,
+        "missing_target_pixels": 332,
+        "extra_pixels": 16
+      },
+      "edited_pixels_vs_target": 168,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 125,
+        "endpoint_cells_passed": 30,
+        "usable_samples": 30,
+        "core9_usable": 0,
+        "core9_all_usable": false,
+        "near35_usable": 1,
+        "near35_all_usable": false,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "isolate1-gap-carve3",
+      "kind": "gap-widen",
+      "knobs": {
+        "isolate1_carve": 3
+      },
+      "nominal_endpoint_all_met": false,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 2,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": false
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 3,
+          "b_label": 4,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 404,
+        "intersection_over_union": 0.8970962812022415,
+        "actual_edge_to_target_max_nm": 80.0,
+        "target_edge_to_actual_max_nm": 280.0,
+        "actual_edge_mean_nm": 11.018518518518519,
+        "missing_target_pixels": 388,
+        "extra_pixels": 16
+      },
+      "edited_pixels_vs_target": 224,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 113,
+        "endpoint_cells_passed": 30,
+        "usable_samples": 30,
+        "core9_usable": 0,
+        "core9_all_usable": false,
+        "near35_usable": 1,
+        "near35_all_usable": false,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "isolate1-gap-carve0",
+      "kind": "gap-widen",
+      "knobs": {
+        "isolate1_carve": 0
+      },
+      "nominal_endpoint_all_met": false,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 2,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": false
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 3,
+          "b_label": 4,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": true
+        }
+      ],
+      "contour": {
+        "xor_pixels": 232,
+        "intersection_over_union": 0.9409067753438615,
+        "actual_edge_to_target_max_nm": 20.0,
+        "target_edge_to_actual_max_nm": 280.0,
+        "actual_edge_mean_nm": 4.774774774774775,
+        "missing_target_pixels": 216,
+        "extra_pixels": 16
+      },
+      "edited_pixels_vs_target": 56,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 99,
+        "endpoint_cells_passed": 20,
+        "usable_samples": 20,
+        "core9_usable": 0,
+        "core9_all_usable": false,
+        "near35_usable": 1,
+        "near35_all_usable": false,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    },
+    {
+      "name": "baseline-target",
+      "kind": "baseline",
+      "knobs": {},
+      "nominal_endpoint_all_met": false,
+      "nominal_checks": [
+        {
+          "pair_index": 0,
+          "relation": "connect",
+          "a_xy": [
+            24,
+            28
+          ],
+          "b_xy": [
+            92,
+            28
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 1,
+          "b_label": 2,
+          "same_component": false,
+          "connected": false,
+          "requirement_met": false
+        },
+        {
+          "pair_index": 1,
+          "relation": "isolate",
+          "a_xy": [
+            30,
+            68
+          ],
+          "b_xy": [
+            74,
+            68
+          ],
+          "a_open": true,
+          "b_open": true,
+          "a_label": 3,
+          "b_label": 3,
+          "same_component": true,
+          "connected": true,
+          "requirement_met": false
+        }
+      ],
+      "contour": {
+        "xor_pixels": 242,
+        "intersection_over_union": 0.9393787575150301,
+        "actual_edge_to_target_max_nm": 40.0,
+        "target_edge_to_actual_max_nm": 280.0,
+        "actual_edge_mean_nm": 3.2195121951219514,
+        "missing_target_pixels": 160,
+        "extra_pixels": 82
+      },
+      "edited_pixels_vs_target": 0,
+      "scan": {
+        "tested": 133,
+        "cd_accepted": 35,
+        "endpoint_cells_passed": 0,
+        "usable_samples": 0,
+        "core9_usable": 0,
+        "core9_all_usable": false,
+        "near35_usable": 0,
+        "near35_all_usable": false,
+        "focus_values_nm": [
+          -150.0,
+          -100.0,
+          -50.0,
+          0.0,
+          50.0,
+          100.0,
+          150.0
+        ],
+        "dose_values": [
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2000000000000002,
+          1.25,
+          1.3,
+          1.35,
+          1.4,
+          1.4500000000000002,
+          1.5
+        ]
+      }
+    }
+  ]
+}

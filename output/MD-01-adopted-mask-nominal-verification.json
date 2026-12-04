@@ -1,0 +1,88 @@
+{
+  "target_sha256": "0c8405857d9afa0096ff58dc54fcb445839456407114af30586be7ec3cde95e3",
+  "recipe": {
+    "pitch_nm": 20.0,
+    "sigma_px": 2.5,
+    "focus_nm": 0.0,
+    "focus_scale_nm": 150.0,
+    "dose": 1.0,
+    "threshold": 0.5,
+    "diffusion_px": 0.0,
+    "tone": "clear"
+  },
+  "pairs": [
+    {
+      "relation": "connect",
+      "a": [
+        24,
+        28
+      ],
+      "b": [
+        92,
+        28
+      ]
+    },
+    {
+      "relation": "isolate",
+      "a": [
+        30,
+        68
+      ],
+      "b": [
+        74,
+        68
+      ]
+    }
+  ],
+  "endpoint_checks": [
+    {
+      "pair_index": 0,
+      "relation": "connect",
+      "a_xy": [
+        24,
+        28
+      ],
+      "b_xy": [
+        92,
+        28
+      ],
+      "a_open": true,
+      "b_open": true,
+      "a_label": 1,
+      "b_label": 1,
+      "same_component": true,
+      "connected": true,
+      "requirement_met": true
+    },
+    {
+      "pair_index": 1,
+      "relation": "isolate",
+      "a_xy": [
+        30,
+        68
+      ],
+      "b_xy": [
+        74,
+        68
+      ],
+      "a_open": true,
+      "b_open": true,
+      "a_label": 2,
+      "b_label": 3,
+      "same_component": false,
+      "connected": false,
+      "requirement_met": true
+    }
+  ],
+  "contour": {
+    "xor_pixels": 348,
+    "intersection_over_union": 0.9144121987211018,
+    "actual_edge_to_target_max_nm": 60.0,
+    "target_edge_to_actual_max_nm": 63.24555320336759,
+    "actual_edge_mean_nm": 11.522633744855968,
+    "missing_target_pixels": 192,
+    "extra_pixels": 156
+  },
+  "endpoint_all_met": true,
+  "edited_pixels_vs_target": 248
+}

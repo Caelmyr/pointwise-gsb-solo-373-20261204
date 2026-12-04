@@ -8,9 +8,10 @@ import os
 import numpy as np
 from PIL import Image, ImageDraw
 from flask import request, jsonify, render_template, send_file
-from .model import Invalid, decode, png, number
+from .model import Invalid, Recipe, decode, png, number, parse_endpoint_pairs
 from .storage import Library, digest
 from .engine import calculate, OPERATIONS
+from .synth import auto_synthesize, SynthError
 
 def public(result):
     out={k:v for k,v in result.items() if k not in ('planes','support')}
@@ -93,6 +94,16 @@ def register(app, root):
     def original(sid):
         return attachment(library.bytes(sid),'original-'+sid+'.bin','application/octet-stream')
 
+    @app.get('/mask/api/source/<sid>/mask-download')
+    def mask_download(sid):
+        """Download a mask source with its real image extension (the adopted binary mask)."""
+        source=library.source(sid)
+        raw=library.bytes(sid)
+        is_png=raw[:8]==b'\x89PNG\r\n\x1a\n'
+        safe=''.join(ch if ch.isalnum() or ch in '.-_' else '_' for ch in str(source['name']))[:80] or sid
+        name=(safe+('.png' if is_png else '.bin'))
+        return attachment(raw,name,'image/png' if is_png else 'application/octet-stream')
+
     @app.get('/mask/api/source/<sid>/probe')
     def probe(sid):
         a,s=decode(library.bytes(sid))
@@ -115,6 +126,45 @@ def register(app, root):
         new=library.add(data.get('name','Edited mask'),'mask',png(a,s),a.shape,source['pitch'],
               f'User-edited rectangle from exact original {source["sha"]}; [{x0},{y0},{x1},{y1}], transmission {value}')
         return jsonify(source=new)
+
+    @app.post('/mask/api/synthesize')
+    def synthesize_endpoint_mask():
+        """Generate a strict binary mask from the selected target + endpoint constraints.
+
+        Uses the same forward model and the current recipe; the returned source is
+        a new mask original with provenance linking the target digest and the
+        constraints. The client then runs contour/window/save through the normal
+        endpoints, so the adopted mask enters the existing scan and save/reopen flow.
+        """
+        data=request.get_json()
+        target_id=data.get('comparison_id') or data.get('source_id')
+        if not target_id:
+            raise Invalid('Select the target opening original and endpoint pairs')
+        target_source=library.source(target_id)
+        gray,support=decode(library.bytes(target_id))
+        params=data.get('params') or {}
+        recipe=Recipe.read({'pitch_nm':target_source['pitch'],**params})
+        pairs=parse_endpoint_pairs(params.get('endpoint_pairs'),gray.shape)
+        if not pairs:
+            raise Invalid('Enter at least one endpoint pair, e.g. C 24,28-92,28; I 30,68-74,68')
+        try:
+            result=auto_synthesize(gray,support,pairs,recipe,pitch_nm=recipe.pitch_nm,
+                row=int(number(params.get('row',gray.shape[0]//2),'row',0,gray.shape[0]-1)),
+                required_cd_nm=number(params.get('required_cd_nm',700),'required CD',0,50000),
+                cd_tolerance_nm=number(params.get('cd_tolerance_nm',60),'CD tolerance',0,50000),
+                policy=str(data.get('policy','balanced')))
+        except SynthError as exc:
+            raise Invalid(str(exc)) from exc
+        mask=result['mask']
+        chosen=result['report']['chosen']
+        origin=('MaskDose endpoint synthesis v1 from target '
+                f'{target_source["name"]} sha256={target_source["sha"]}; '
+                f'pairs={json.dumps(pairs,ensure_ascii=False)}; policy={result["report"]["policy"]}; '
+                f'chosen={chosen["name"]}; nominal_pass={chosen["nominal_endpoint_all_met"]}; '
+                f'usable={chosen["scan"]["usable_samples"]}/133; strict binary same grid')[:600]
+        source=library.add(data.get('name') or f'Endpoint-corrected mask · {chosen["name"]}',
+                           'mask',png(mask.astype(float)),mask.shape,recipe.pitch_nm,origin)
+        return jsonify(source=source,report=result['report'])
 
     @app.post('/mask/api/run')
     def perform():

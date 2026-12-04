@@ -21,6 +21,15 @@ A matching Python 3.11 environment may install `requirements.lock` with `python 
 
 For an own mask, import a single-frame PNG/JPEG/TIFF image, role, provenance note and nanometre pixel pitch. White transmission is 1, black 0; intermediate gray values are amplitude-free transmission in this surrogate. Alpha less than 255 leaves the source pixel unmeasured. Comparisons require the same native dimensions and physical pitch; MaskDose does not silently rescale or register a different grid. An edited rectangle creates a separate original and keeps its parent digest in the provenance note.
 
+## Endpoint-constrained binary mask synthesis
+
+The bench can synthesize a same-grid, strictly two-state (0/1) mask from a selected target opening layout plus explicit endpoint pairs. Coordinates are `(x=column, y=row)` from the top-left, matching the pixel probe. A `connect` pair must become one four-neighbour developed component with both endpoints cleared; an `isolate` pair must land in different components (diagonal contact never counts). Endpoints outside a supported target opening are rejected rather than fabricated.
+
+- UI: enter pairs in the **Endpoint pairs** field (syntax `C x1,y1-x2,y2; I x1,y1-x2,y2`) and click **Generate corrected binary mask from target + endpoints**. `POST /mask/api/synthesize` runs the correction-family search (corridor thickening and neck widening, plus a greedy toggle fallback), scores every candidate with the real forward model and the 7×19 scan, imports the chosen mask as a new original with target digest and constraints in its provenance, and returns the ranking.
+- CLI (also for new targets/endpoints and batch use): `python scripts/solve_endpoint_mask.py --target <target.png> --connect x1,y1,x2,y2 --isolate x1,y1,x2,y2 [--edit L,T,R,B,V ...] --outdir <dir>`. With `--edit` the ordered rectangle edits (same semantics as the rectangle editor) are the adopted mask while the full family is still ranked; without it the automatic policy chooses. It writes the binary mask PNG, nominal endpoint/contour verification JSON, the 133-row scan CSV, overlays and grid PNG.
+- The **Focus–exposure CD window** now accepts `endpoint_pairs` (structured list or the compact text). Each of the 133 focus/dose cells keeps its original CD result and gains per-pair open/label/connected/met columns plus `endpoint_all_met` and `usable = cd_accepted AND every endpoint relation met`; new layers `endpoint_pass_grid` and `usable_grid` are archived in findings and Evidence ZIPs. CD acceptance alone never marks a cell usable for the endpoint task.
+- The shared scan implementation is `maskdose.engine.focus_dose_window`, used by the web operation, save/reproduce and the CLI, so archived and offline numbers cannot diverge. A friendly PNG download of any mask source is at `/mask/api/source/<sid>/mask-download` (the exact imported bytes remain at `/original`).
+
 ## Ten core image duties
 
 | Core duty | Actual operation | Observable result |

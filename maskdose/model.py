@@ -1,5 +1,6 @@
 from dataclasses import dataclass, asdict
 import math
+import re
 import numpy as np
 from scipy.ndimage import gaussian_filter, distance_transform_edt, label, binary_erosion
 from PIL import Image, ImageOps
@@ -156,3 +157,118 @@ def mask_rules(mask,support,pitch,width_nm,gap_nm):
 def line_profile(planes, support, y):
     y=int(number(y,'row',0,support.shape[0]-1))
     return [{'x_px':x,'row_px':y,'supported':bool(support[y,x]),**{k:float(v[y,x]) if support[y,x] else None for k,v in planes.items()}} for x in range(support.shape[1])]
+
+CONNECT_WORDS = {'connect','connected','link','joined','join','c','conn','connection'}
+ISOLATE_WORDS = {'isolate','isolated','separate','separated','disconnect','disconnected','gap','i','iso'}
+
+def parse_endpoint_text(text, shape):
+    """Parse the compact endpoint syntax used by the workbench field/CLI.
+
+    Example: ``C 24,28-92,28; I 30,68-74,68``
+    Constraints are separated by ``;`` or newline; each starts with C/connect or
+    I/isolate and contains ``x1,y1-x2,y2`` (coordinates are x=column,y=row).
+    """
+    if text is None:
+        return []
+    if not isinstance(text, str):
+        raise Invalid('endpoint text must be a string')
+    height, width = int(shape[0]), int(shape[1])
+    pairs=[]
+    for chunk in str(text).replace('\n', ';').split(';'):
+        chunk=chunk.strip()
+        if not chunk:
+            continue
+        mhead = re.match(r'^\s*(connect|isolate|c|i)\b\s*[:：]?\s*(.*)$', chunk, re.IGNORECASE)
+        if mhead:
+            head, body = mhead.group(1), mhead.group(2).strip()
+        else:
+            head, body = 'connect', chunk
+        body = body.replace('(', ' ').replace(')', ' ')
+        rel = str(head).strip().lower()
+        if rel in CONNECT_WORDS:
+            rel = 'connect'
+        elif rel in ISOLATE_WORDS:
+            rel = 'isolate'
+        else:
+            raise Invalid(f'Endpoint constraint {chunk!r} must start with C/connect or I/isolate')
+        num = r'(-?\d+(?:\.\d+)?)'
+        # Preferred grammar: x1,y1-x2,y2 where the hyphen is the pair separator.
+        match = re.search(num + r'\s*,\s*' + num + r'\s*[-–—]\s*' + num + r'\s*,\s*' + num, body)
+        if not match:  # also accept the fully comma-separated x1,y1,x2,y2 form
+            match = re.search(num + r'\s*,\s*' + num + r'\s*,\s*' + num + r'\s*,\s*' + num, body)
+        if not match:
+            raise Invalid(f'Endpoint constraint {chunk!r} needs coordinates x1,y1-x2,y2')
+        x1, y1, x2, y2 = (int(round(float(match.group(i)))) for i in range(1, 5))
+        for x, y in ((x1, y1), (x2, y2)):
+            if not (0 <= x < width and 0 <= y < height):
+                raise Invalid(f'Endpoint ({x},{y}) is outside the {width}x{height} grid')
+        pairs.append({'relation': rel, 'a': [x1, y1], 'b': [x2, y2]})
+    return pairs
+
+def parse_endpoint_pairs(value, shape):
+    """Normalize endpoint constraints to [{'relation','a':[x,y],'b':[x,y]}, ...].
+
+    Pixel coordinates are (x=column, y=row), origin at the top-left, matching the
+    native pixel probe. Accepts structured JSON from the workbench, the compact
+    text syntax, or the same list shape used by the synthesis CLI.
+    """
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return parse_endpoint_text(value, shape)
+    if not isinstance(value, (list, tuple)):
+        raise Invalid('endpoint_pairs must be a list of {relation,a,b}')
+    height, width = int(shape[0]), int(shape[1])
+    pairs=[]
+    for i, item in enumerate(value):
+        if isinstance(item, dict):
+            rel = item.get('relation', 'connect')
+            a, b = item.get('a'), item.get('b')
+        elif isinstance(item, (list, tuple)) and len(item) == 3:
+            rel, a, b = item
+        else:
+            raise Invalid(f'endpoint pair {i} must be {{relation, a:[x,y], b:[x,y]}}')
+        rel = str(rel).strip().lower()
+        if rel in CONNECT_WORDS:
+            rel = 'connect'
+        elif rel in ISOLATE_WORDS:
+            rel = 'isolate'
+        else:
+            raise Invalid(f'endpoint pair {i} relation must be connect or isolate, got {rel!r}')
+        def xy(point, label):
+            if not isinstance(point, (list, tuple)) or len(point) != 2:
+                raise Invalid(f'endpoint pair {i} {label} must be [x, y]')
+            x = int(number(point[0], f'endpoint {i} {label} x', 0, width-1))
+            y = int(number(point[1], f'endpoint {i} {label} y', 0, height-1))
+            return [x, y]
+        pairs.append({'relation': rel, 'a': xy(a, 'a'), 'b': xy(b, 'b')})
+    return pairs
+
+def endpoint_relations(resist, support, pairs):
+    """Verify the real 4-neighbour relation of endpoint coordinates.
+
+    scipy.ndimage.label's default structuring element is connectivity 1 (the
+    four orthogonal neighbours in 2-D), so a diagonal touch never merges two
+    openings. Every result here comes from a freshly developed raster; there is
+    no inference from nominal settings or total component counts.
+    """
+    opened = np.asarray(resist, bool) & np.asarray(support, bool)
+    labels, count = label(opened)
+    checks=[]
+    for i, pair in enumerate(pairs):
+        ax, ay = pair['a']
+        bx, by = pair['b']
+        a_open = bool(opened[ay, ax])
+        b_open = bool(opened[by, bx])
+        la = int(labels[ay, ax])
+        lb = int(labels[by, bx])
+        same = bool(la != 0 and la == lb)
+        connected = a_open and b_open and same
+        want_connect = pair['relation'] == 'connect'
+        met = connected if want_connect else (a_open and b_open and not same)
+        checks.append({'pair_index': i, 'relation': pair['relation'],
+                       'a_xy': [int(ax), int(ay)], 'b_xy': [int(bx), int(by)],
+                       'a_open': a_open, 'b_open': b_open,
+                       'a_label': la, 'b_label': lb, 'same_component': same,
+                       'connected': connected, 'requirement_met': bool(met)})
+    return checks, labels

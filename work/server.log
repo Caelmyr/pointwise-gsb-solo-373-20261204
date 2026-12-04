@@ -1,0 +1,17 @@
+ * Serving Flask app 'image_lab'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:20773
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [04/Dec/2026 11:27:51] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:27:51] "GET /mask/api/state HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:27:59] "POST /mask/api/teaching HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:28:07] "GET /mask/api/source/05a614fc267f4534885d054ba53c6463/original HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:30:27] "POST /mask/api/import HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:31:21] "POST /mask/api/save HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:31:45] "POST /mask/api/save HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:32:13] "POST /mask/api/finding/9f29a1bd9efa48849b2fe07af7946d20/reproduce HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:32:13] "POST /mask/api/finding/90739f1a90ee4605bc16c888960e4d42/reproduce HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:32:49] "GET /mask/api/finding/9f29a1bd9efa48849b2fe07af7946d20/csv HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:32:49] "GET /mask/api/finding/9f29a1bd9efa48849b2fe07af7946d20/packet HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 11:32:49] "GET /mask/api/finding/90739f1a90ee4605bc16c888960e4d42/packet HTTP/1.1" 200 -

@@ -1,0 +1,486 @@
+{
+  "language": "Python only",
+  "source_roots": [
+    "maskdose",
+    "image_lab"
+  ],
+  "files": [
+    {
+      "path": "image_lab/__init__.py",
+      "included": true,
+      "sha256": "8ba050184ff936b142aef3272441dd21bf5413cf371c7caa39c44e3b16b6bd1b",
+      "effective_lines": 49,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/api.py",
+      "included": true,
+      "sha256": "755f5f334f6c73b5f815233dd55621f8d9f36e41af3943346f54d15141800636",
+      "effective_lines": 625,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/archives.py",
+      "included": true,
+      "sha256": "4431e5c8111dfedb820902c0410fa9fb31423c6cd176671538ab52063ffc66c1",
+      "effective_lines": 107,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/arrays.py",
+      "included": true,
+      "sha256": "1dc4c5f31542578e20047157aefcc2657fae99c9054b1c63b5921df2289c8788",
+      "effective_lines": 98,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/assets.py",
+      "included": true,
+      "sha256": "1f91706e467450daffbc81099945524ea28ab0b32649edbbd489ee2ad11e1d01",
+      "effective_lines": 64,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/audit.py",
+      "included": true,
+      "sha256": "1bd4ff1820a461ae79baac64f4465350c63cbb0abee2460d0b9680933311e8d0",
+      "effective_lines": 58,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/batch.py",
+      "included": true,
+      "sha256": "7dcd4c2e54d9db421de402e3a46adb544df4bc308426a7a89dd2e52177a66f9a",
+      "effective_lines": 62,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/calibration.py",
+      "included": true,
+      "sha256": "4b7eb6e42ede76507ba478307acebfea6cfe0e5e32e48365086ef87c258f1588",
+      "effective_lines": 55,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/camera.py",
+      "included": true,
+      "sha256": "9a3d41e2c352d4506fa885fa662d762f250d0b88820acef6298940528e1eeb75",
+      "effective_lines": 45,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/charts.py",
+      "included": true,
+      "sha256": "5cd02a10b954a3a2900874174bb3ae1a8aff82d6ab34101803bc7dcd181851bc",
+      "effective_lines": 59,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/codecs.py",
+      "included": true,
+      "sha256": "76277851d8819166b16c1c5a18a3262660a371813fa9771611ff3f4e71dbfeca",
+      "effective_lines": 107,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/color_management.py",
+      "included": true,
+      "sha256": "d9c0f5919620aef22eda8c5262e97d2125c7f2c24a9967d0f46e9b920a6d2be2",
+      "effective_lines": 66,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/colorcal.py",
+      "included": true,
+      "sha256": "f632c137193ce2a936cf08ce5709ead8a5c70dd2970a66eda9dd71b6ccd00502",
+      "effective_lines": 87,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/comparison.py",
+      "included": true,
+      "sha256": "feb0c04f47e34cd58ebc0939e62d7404b6ea112b8565b5932446ff0f5b98b2b1",
+      "effective_lines": 73,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/curation.py",
+      "included": true,
+      "sha256": "7de0d7555d005ea6ef82f97ee2c4d5e9860253e98b27443da8d350913216318a",
+      "effective_lines": 85,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/delivery.py",
+      "included": true,
+      "sha256": "d2c63e6ec507614be9cde523994c04b0015bc08cf81d692d447bf6b7f49faa0d",
+      "effective_lines": 95,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/demos.py",
+      "included": true,
+      "sha256": "22ad8f674403b48fc3cb07fe5b7320bc28d39ddf37637d2c0be576bd94ecdfae",
+      "effective_lines": 139,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/denoise.py",
+      "included": true,
+      "sha256": "708e5897e68076974c66f4979dc2fc66507abc5f512f5b943ae24c217306b444",
+      "effective_lines": 54,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/drizzle.py",
+      "included": true,
+      "sha256": "edc387f8a6ebef87bc09370f1bd9d0b98e4b5ca95aa7f15cc85af6411c8bc5c8",
+      "effective_lines": 57,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/engine.py",
+      "included": true,
+      "sha256": "d5f372b12856e679556dbeee4c1fc11e6fa57b59cf31d60e1e48f6e3d048d1f9",
+      "effective_lines": 66,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/exporting.py",
+      "included": true,
+      "sha256": "a5d1bc8b022ac647ffdf467ed865d521edec11745df1655620708b69a4ded30c",
+      "effective_lines": 79,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/exposure_csv.py",
+      "included": true,
+      "sha256": "05c1e0aa512300fe4b6d7ceb96702704cd4e6925747ab4de5e3e0f0d18720705",
+      "effective_lines": 55,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/finishing.py",
+      "included": true,
+      "sha256": "b6c0afc8ee314a2d374a99c1ed3723f0a8aba3a1bbc944b2fdd3ebd8c58df3cc",
+      "effective_lines": 69,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/flow.py",
+      "included": true,
+      "sha256": "0d62b2c8f32bb0fe3c208a9075f623b3ee8fc97440fba48c3b4f81404ca7b795",
+      "effective_lines": 52,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/focus.py",
+      "included": true,
+      "sha256": "79ca2cbbc4a68ae929da9d9f56358449737471d1d880b9a159db89f778993dbd",
+      "effective_lines": 49,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/frames.py",
+      "included": true,
+      "sha256": "0aacae32bed86b89a6fd90ce58fda805ea27a41a219aab5051a32b6d4d335482",
+      "effective_lines": 96,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/fusion.py",
+      "included": true,
+      "sha256": "07075c6998fe3713c4c5a3e00598f00f07469fb5500e0f83f257390bf7ba8ce8",
+      "effective_lines": 34,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/geometry.py",
+      "included": true,
+      "sha256": "4f8d77233f160352af7cd30c8c0d8251de4f56fee31169a9d3540b3be73b0fb6",
+      "effective_lines": 87,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/ghosts.py",
+      "included": true,
+      "sha256": "ebf496e8153d95037563463c472c6c6f9b4453b54729a24d12b8b80f926cebab",
+      "effective_lines": 35,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/hdr.py",
+      "included": true,
+      "sha256": "991edacdfdf15a3d9b060a40dfe4b3e36f6bdcde6bf5eacfec34295d93109cec",
+      "effective_lines": 62,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/jobs.py",
+      "included": true,
+      "sha256": "ebd369d8d00bd35ef88aedc8b27eeec7d08ee346aacf338db0049502f38476ab",
+      "effective_lines": 150,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/lens.py",
+      "included": true,
+      "sha256": "d6cd357ae412d6b2f486c950361ef4055f64dbb965ac41d6cbdd2e5440638243",
+      "effective_lines": 50,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/local_adjustments.py",
+      "included": true,
+      "sha256": "d161f84041190dc28e54a951f9b664e704922b823e834e867f10f5b0ff997248",
+      "effective_lines": 65,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/masks.py",
+      "included": true,
+      "sha256": "2f7e15941d5840755c683967ab7557143d4d8b765574ad07b7a44b608d4cd144",
+      "effective_lines": 124,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/metadata.py",
+      "included": true,
+      "sha256": "43f60f3185733304fcbe1355b071afe07cc1a70f442f2789fa61cde994057192",
+      "effective_lines": 53,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/model.py",
+      "included": true,
+      "sha256": "e5e6689e0acaf7fac2ba9d6d0300ea5f1568ceb37397384c44b2ce0e32f7bba3",
+      "effective_lines": 73,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/panorama.py",
+      "included": true,
+      "sha256": "13234cb89b02d3f8a19078b00674e2d9dbc342f5c331a0bdb7453edec1696a65",
+      "effective_lines": 71,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/photometric.py",
+      "included": true,
+      "sha256": "4097e6bb11934909b1118dfb22a8d2fde81dcf23b003e2c4927c165a854feb0d",
+      "effective_lines": 58,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/precision.py",
+      "included": true,
+      "sha256": "a6f231233d95ee742d06b52d10303c85e731197322441643c2a46d18c4c14e68",
+      "effective_lines": 40,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/preparation.py",
+      "included": true,
+      "sha256": "6c74db1ac854e19f286faf294275dfa910abab6c4e8ed87b2f0c6bef6acfb27d",
+      "effective_lines": 45,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/profiles.py",
+      "included": true,
+      "sha256": "a6859d440f9a8758ee34f6990b42d041c93cca94188aa91f70391b4ed1cb8238",
+      "effective_lines": 59,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/pyramids.py",
+      "included": true,
+      "sha256": "3bc37e98203ae5d1b8c579e5ca04844a5f559b82af80f109f32513f0827059c8",
+      "effective_lines": 55,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/quality.py",
+      "included": true,
+      "sha256": "e3d3ea2fb1617c561e2ac05ab58aa5b1cdd72a0ed3c9e4a2f0b2921bd58deac4",
+      "effective_lines": 87,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/regions.py",
+      "included": true,
+      "sha256": "776b27e3894a58b1f6c89cfdb560b9f25ccf3c2a94893d27a6f645c338fa2519",
+      "effective_lines": 100,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/registration.py",
+      "included": true,
+      "sha256": "b7915f58c1b7cc7f89ca7736132d43fe2b69da7596b91062894e90f7e97e76cf",
+      "effective_lines": 137,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/reports.py",
+      "included": true,
+      "sha256": "b040cea79819a1ebd7c1c5b6f3d060609195322723eb943505ea6b09fd8d5890",
+      "effective_lines": 86,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/response.py",
+      "included": true,
+      "sha256": "6965b4740409acc8a9960b26a807211b29f509d26c751a3018c34e1ea5fdff8f",
+      "effective_lines": 76,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/results.py",
+      "included": true,
+      "sha256": "42e443a267ec5c7e5912e9e52b39bda4b28c2ad30ddee5fac490e16aac25d48e",
+      "effective_lines": 115,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/seams.py",
+      "included": true,
+      "sha256": "c376c53aad7acebb3df5fde7b22e41c7299bc9c8018e21ddcd72ecfae5aa374a",
+      "effective_lines": 75,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/selection.py",
+      "included": true,
+      "sha256": "54138361938baa5f6403e1e16822dd8f953e3f2483ea2ff9edc8a41128bf2aa6",
+      "effective_lines": 82,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/series.py",
+      "included": true,
+      "sha256": "1c1bb24780a868e5b6a5e7b0a55c20ffaf567634531d1e1065b0a36281139334",
+      "effective_lines": 60,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/settings.py",
+      "included": true,
+      "sha256": "f85602b0ddb45720f31003e7918ddf92a4a0508b5b4481cb59f2d565eb636d73",
+      "effective_lines": 116,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/spectrum.py",
+      "included": true,
+      "sha256": "01f98a5bb5b987cdb21bf78cc0d8a12bbffc6371272cb3faef25ba1952be818c",
+      "effective_lines": 51,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/statistics.py",
+      "included": true,
+      "sha256": "9d6b0f23e585ca8e277a2151449c753c1ee3ea11880ae559ce4ba2b34736ab5c",
+      "effective_lines": 58,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/store.py",
+      "included": true,
+      "sha256": "44ee3cb31c4f5e5d2879c31d0b50ab1ac012f87aa4155a0910f6e27ac537ff86",
+      "effective_lines": 176,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/temporal.py",
+      "included": true,
+      "sha256": "320fd0c12ce3b49272cc91dfd458bab3dc679be9a3b4c088dfb266e23ff9dc96",
+      "effective_lines": 38,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/tiles.py",
+      "included": true,
+      "sha256": "75e5eaf59d9f4b7d231559030b401ed892b73b116850cf071262111e695827f2",
+      "effective_lines": 51,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/tone.py",
+      "included": true,
+      "sha256": "9b831c89e307e423ef281323d3a9ced54f373bcc62b97972839e42063343ff4d",
+      "effective_lines": 48,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/trails.py",
+      "included": true,
+      "sha256": "48826e0b3e0875990eadbe6b40bea8a71bf59562bc1b618246b542cd93989e8d",
+      "effective_lines": 43,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/validation.py",
+      "included": true,
+      "sha256": "ca948334f99212b9bd18095516d630120de4806c1567a9c49bfc290c03b13704",
+      "effective_lines": 144,
+      "exclusion_reason": null
+    },
+    {
+      "path": "image_lab/workflows.py",
+      "included": true,
+      "sha256": "b6f89283415df0e68d3fe21654381e691a2f3eb3a04c6595430f9e63e1928f3c",
+      "effective_lines": 146,
+      "exclusion_reason": null
+    },
+    {
+      "path": "maskdose/__init__.py",
+      "included": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "effective_lines": 0,
+      "exclusion_reason": null
+    },
+    {
+      "path": "maskdose/engine.py",
+      "included": true,
+      "sha256": "a01169c8460b6f74d6d8e5b5495e58ae66c5a82451124f762016cda2b1784354",
+      "effective_lines": 179,
+      "exclusion_reason": null
+    },
+    {
+      "path": "maskdose/model.py",
+      "included": true,
+      "sha256": "fcca30f84c4b3c35a34498b85759398480d7256a3af59ecd696fb5cbd874e72a",
+      "effective_lines": 231,
+      "exclusion_reason": null
+    },
+    {
+      "path": "maskdose/storage.py",
+      "included": true,
+      "sha256": "eab625836ca12e62a4ed90a28d9e13a31ed8bf3ec0488abf46d9d897dfbde9bd",
+      "effective_lines": 84,
+      "exclusion_reason": null
+    },
+    {
+      "path": "maskdose/synth.py",
+      "included": true,
+      "sha256": "f26e280dd736b7cd55e28209321cf8e19459be52d4c7a4b9709b8b7d5d9e1ead",
+      "effective_lines": 422,
+      "exclusion_reason": null
+    },
+    {
+      "path": "maskdose/web.py",
+      "included": true,
+      "sha256": "a1fdbcf9870ac93c3d548657feaa146228b67873a841b07011683c993fe55140",
+      "effective_lines": 272,
+      "exclusion_reason": null
+    }
+  ],
+  "excluded_directories": [
+    "image_lab/__pycache__",
+    "maskdose/__pycache__"
+  ],
+  "effective_lines": 6389,
+  "strictly_over_5000": true,
+  "semantic_padding_review": "required; not performed by this counter",
+  "scope_review": "source roots must be audited for backend ownership and generated/vendor code"
+}

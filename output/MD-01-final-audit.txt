@@ -1,0 +1,17 @@
+AUDIT 1 mask file: 128x96 strict binary states [0, 1] clear px 3934
+AUDIT 2 target file sha matches library target; endpoint target bits [True, True, True, True]
+AUDIT 3 nominal connect met= True open= True True labels= 1 1 same= True
+AUDIT 3 nominal isolate met= True open= True True labels= 2 3 same= False
+AUDIT 4 uncorrected target at nominal: [('connect', False), ('isolate', False)]
+AUDIT 5 recomputed 133 cells vs delivered CSV mismatches: 0
+AUDIT 6 totals cd=125 ep=121 usable=121
+AUDIT 7 usable grid (U=CD+endpoints, c=CD only, e=endpoints only, .=neither):
+  f=  -150 ..cUUUUUUUUUUUUUUUU
+  f=  -100 .cUUUUUUUUUUUUUUUUU
+  f=   -50 .UUUUUUUUUUUUUUUUUU
+  f=    +0 UUUUUUUUUUUUUUUUUUU
+  f=   +50 .UUUUUUUUUUUUUUUUUU
+  f=  +100 .cUUUUUUUUUUUUUUUUU
+  f=  +150 ..cUUUUUUUUUUUUUUUU
+AUDIT 8 nominal cell [focus0,dose1] index(3,8): cd 660.0 cdok True usable True
+AUDIT PASS

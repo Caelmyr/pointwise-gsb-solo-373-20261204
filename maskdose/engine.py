@@ -1,7 +1,63 @@
 import numpy as np
 from scipy.ndimage import gaussian_filter, label
 from dataclasses import replace
-from .model import Recipe, Invalid, number, decode, expose, cd, geometry, contour_compare, mask_rules, line_profile
+from .model import (Recipe, Invalid, number, decode, expose, cd, geometry,
+                    contour_compare, mask_rules, line_profile,
+                    parse_endpoint_pairs, endpoint_relations)
+
+def focus_dose_window(mask, support, recipe, *, row, dose_low, dose_high, focus_max,
+                      required_cd_nm, cd_tolerance_nm, endpoint_pairs=None):
+    """The existing seven-focus x nineteen-dose CD scan plus pointwise endpoint truth.
+
+    This is the single implementation used by the web operation, saved findings,
+    reproduction and the offline synthesis driver, so the archived scan and the
+    standalone CSV can never drift apart. Endpoint relations are recomputed on
+    every one of the 133 developed rasters with four-neighbour labeling.
+    """
+    focus_values = np.linspace(-focus_max, focus_max, 7)
+    dose_values = np.linspace(dose_low, dose_high, 19)
+    pairs = endpoint_pairs or []
+    rows = []
+    accepted = np.zeros((7, 19), float)
+    endpoint_grid = np.zeros((7, 19), float)
+    usable_grid = np.zeros((7, 19), float)
+    for iy, focus in enumerate(focus_values):
+        for ix, dose in enumerate(dose_values):
+            trial = replace(recipe, dose=float(dose), focus_nm=float(focus))
+            developed = expose(mask, support, trial)
+            section = cd(developed['resist'], developed['support'], row, recipe.pitch_nm)
+            segments = [v for v in section['segments'] if v['bounded']]
+            widths = [v['width_nm'] for v in segments]
+            # Normal scalar CD control chart: the selected section is a
+            # process metrology criterion, not an electrical connectivity certificate.
+            closest = min(segments, key=lambda s: abs(s['width_nm']-required_cd_nm)) if segments else None
+            passed = closest is not None and abs(closest['width_nm']-required_cd_nm) <= cd_tolerance_nm
+            accepted[iy, ix] = passed
+            rowdoc = {'dose': float(dose), 'focus_nm': float(focus),
+                      'observed_cd_nm': closest['width_nm'] if closest else None,
+                      'cd_segments_nm': [float(w) for w in widths],
+                      'cd_accepted': bool(passed),
+                      'fully_bounded_segments': len(segments)}
+            if pairs:
+                checks, _ = endpoint_relations(developed['resist'], developed['support'], pairs)
+                ep_met = all(c['requirement_met'] for c in checks)
+                usable = bool(passed and ep_met)
+                endpoint_grid[iy, ix] = ep_met
+                usable_grid[iy, ix] = usable
+                rowdoc['endpoint_all_met'] = bool(ep_met)
+                rowdoc['usable'] = usable
+                for c in checks:
+                    i = c['pair_index']
+                    tag = f'ep{i}_{c["relation"]}'
+                    rowdoc[f'{tag}_connected'] = c['connected']
+                    rowdoc[f'{tag}_met'] = c['requirement_met']
+                    rowdoc[f'{tag}_same_component'] = c['same_component']
+                    rowdoc[f'{tag}_a_open'] = c['a_open']
+                    rowdoc[f'{tag}_b_open'] = c['b_open']
+            rows.append(rowdoc)
+    return {'rows': rows, 'focus_values': focus_values.tolist(), 'dose_values': dose_values.tolist(),
+            'cd_grid': accepted, 'endpoint_grid': endpoint_grid if pairs else None,
+            'usable_grid': usable_grid if pairs else None}
 
 OPERATIONS = {
  'native':('Original mask transmission','mask'),
@@ -99,35 +155,37 @@ def calculate(library, source_id, operation, params, comparison_id=None):
             table=line_profile(planes,support,params.get('row',mask.shape[0]//2))
             report['row_px']=int(params.get('row',mask.shape[0]//2))
         elif operation=='window':
-            y=params.get('row',mask.shape[0]//2)
+            y=int(number(params.get('row',mask.shape[0]//2),'row',0,mask.shape[0]-1))
             dose_low=number(params.get('dose_low',.6),'low dose',.1,4)
             dose_high=number(params.get('dose_high',1.5),'high dose',dose_low,4)
             focus_max=number(params.get('focus_max_nm',150),'focus range',0,2000)
             required=number(params.get('required_cd_nm',700),'required CD',0,50000)
             tolerance=number(params.get('cd_tolerance_nm',60),'CD tolerance',0,50000)
-            rows=[];accepted=np.zeros((7,19),float)
-            for iy,focus in enumerate(np.linspace(-focus_max,focus_max,7)):
-                for ix,dose in enumerate(np.linspace(dose_low,dose_high,19)):
-                    trial=replace(recipe,dose=float(dose),focus_nm=float(focus))
-                    developed=expose(mask,support,trial)
-                    section=cd(developed['resist'],developed['support'],y,recipe.pitch_nm)
-                    segments=[v for v in section['segments'] if v['bounded']]
-                    # Normal scalar CD control chart: the selected section is a
-                    # process metrology criterion, not an electrical connectivity certificate.
-                    closest=min(segments,key=lambda s:abs(s['width_nm']-required)) if segments else None
-                    passed=closest is not None and abs(closest['width_nm']-required)<=tolerance
-                    accepted[iy,ix]=passed
-                    rows.append({'dose':float(dose),'focus_nm':float(focus),
-                        'observed_cd_nm':closest['width_nm'] if closest else None,'cd_accepted':bool(passed),
-                        'fully_bounded_segments':len(segments)})
+            pairs=parse_endpoint_pairs(params.get('endpoint_pairs'),mask.shape)
+            win=focus_dose_window(mask,support,recipe,row=y,dose_low=dose_low,dose_high=dose_high,
+                                  focus_max=focus_max,required_cd_nm=required,cd_tolerance_nm=tolerance,
+                                  endpoint_pairs=pairs)
+            rows=win['rows'];accepted=win['cd_grid']
             report.update(criterion='At least one fully bounded section within the stated CD tolerance',
                           warning='CD acceptance does not certify connectivity, isolation, or an entire circuit.',
                           accepted_samples=int(accepted.sum()),tested_samples=len(rows),
                           row_px=int(y),required_cd_nm=required,tolerance_nm=tolerance,
-                          focus_values_nm=np.linspace(-focus_max,focus_max,7).tolist(),
-                          dose_values=np.linspace(dose_low,dose_high,19).tolist())
+                          focus_values_nm=win['focus_values'],
+                          dose_values=win['dose_values'])
             planes={'CD_acceptance_grid':accepted}
             units={'CD_acceptance_grid':'rows focus; columns dose; 1=CD accepted'}
+            if pairs:
+                report['endpoint_pairs']=pairs
+                report['endpoint_convention']=('coordinates [x=column,y=row] from top-left; '
+                                               '4-neighbour raster connection; diagonal contact is not connected')
+                report['endpoint_cells_passed']=int(win['endpoint_grid'].sum())
+                report['usable_samples']=int(win['usable_grid'].sum())
+                report['usable_criterion']=('CD accepted at this section AND every endpoint pair verified '
+                                             'by full-raster 4-connectivity at the same focus/dose')
+                planes['endpoint_pass_grid']=win['endpoint_grid']
+                planes['usable_grid']=win['usable_grid']
+                units['endpoint_pass_grid']='rows focus; columns dose; 1=all endpoint relations met'
+                units['usable_grid']='rows focus; columns dose; 1=CD+endpoint requirements both met'
             table=rows
             support=np.ones(accepted.shape,bool)
     return {'source_id':source_id,'comparison_id':comparison_id,'operation':operation,'params':params,
